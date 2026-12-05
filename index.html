@@ -357,6 +357,71 @@
     body{overflow:auto}
     .app{height:100vh}
   }
+  /* ===== Grok-style monochrome liquid glass ===== */
+  :root{
+    --ink:#0a0a0b; --dim:#6b6b73; --dimmer:#9b9ba3;
+    --card:rgba(255,255,255,.72); --card-2:#ffffff;
+    --line:rgba(10,10,11,.09); --line-2:rgba(10,10,11,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.05),0 10px 26px rgba(0,0,0,.06);
+    --shadow-lg:0 24px 60px rgba(0,0,0,.12);
+    --violet:#0a0a0b; --blue:#1c1c1e; --cyan:#3a3a3f; --pink:#5a5a60; --amber:#8a8a90; --mint:#2f2f34;
+    --grad:linear-gradient(180deg,#1f1f22 0%,#000 100%);
+    --grad-2:linear-gradient(180deg,#3c3c41,#1c1c1e);
+    --grad-3:linear-gradient(180deg,#2f2f34,#0a0a0b);
+    --r:24px;
+  }
+  html[data-theme="dark"]{
+    --ink:#f5f5f7; --dim:#a1a1a8; --dimmer:#6e6e76;
+    --card:rgba(28,28,30,.72); --card-2:#1c1c1e;
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.20);
+    --grad:linear-gradient(180deg,#ffffff 0%,#e8e8ec 100%);
+    --grad-2:linear-gradient(180deg,#3a3a3f,#2a2a2e);
+    --grad-3:linear-gradient(180deg,#f0f0f3,#c9c9cf);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35);
+  }
+  body{background:#f6f6f7}
+  html[data-theme="dark"] body{background:#000}
+  .bg{opacity:.22;filter:blur(80px) grayscale(1)}
+  html[data-theme="dark"] .bg{opacity:.14}
+  /* neutral avatars and tiles */
+  .face{background-image:none!important;background:#f2f2f4!important;color:#0a0a0b!important;
+    border:1px solid rgba(10,10,11,.07);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  html[data-theme="dark"] .face{background:#242427!important;color:#f5f5f7!important;border-color:rgba(255,255,255,.09)}
+  .face.xs{border:2px solid #fff}
+  html[data-theme="dark"] .face.xs{border-color:#000}
+  /* buttons: black pill in light, white pill in dark */
+  .btn{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.18);border-radius:16px}
+  html[data-theme="dark"] .btn{color:#0a0a0b;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  .btn.soft{background:var(--card-2);color:var(--ink);border:1px solid var(--line-2);box-shadow:none}
+  html[data-theme="dark"] .btn.soft{background:#1c1c1e;color:var(--ink)}
+  .icon-btn{background:var(--card-2);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05);color:var(--ink)}
+  html[data-theme="dark"] .icon-btn{background:#1c1c1e;color:var(--ink)}
+  .tapicon{background:var(--card-2);color:var(--ink)}
+  /* chat: grey user bubble, plain assistant text */
+  .msgs{gap:16px;padding:18px 18px 10px}
+  .msg{max-width:88%;font-size:14.5px;line-height:1.62;padding:0}
+  .msg.them{background:transparent;border:0;box-shadow:none;border-radius:0;color:var(--ink);max-width:94%}
+  .msg.me{background:#ececee;color:#0a0a0b;border:1px solid rgba(10,10,11,.05);border-radius:22px;
+    padding:11px 16px;box-shadow:none}
+  html[data-theme="dark"] .msg.me{background:#242427;color:#f5f5f7;border-color:rgba(255,255,255,.08)}
+  .msg .t{opacity:.45;font-weight:600;font-size:10px;letter-spacing:.02em}
+  .msg.me .t{color:rgba(10,10,11,.45)}
+  html[data-theme="dark"] .msg.me .t{color:rgba(245,245,247,.45)}
+  /* composer: pill + black circular send */
+  .composer input{border-radius:26px;border:1px solid var(--line-2);background:var(--card-2);
+    box-shadow:0 4px 18px rgba(0,0,0,.06)}
+  .send{background:var(--grad);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+  html[data-theme="dark"] .send{color:#0a0a0b}
+  /* nav pills */
+  .segnav button{background:var(--card-2);border-color:var(--line);color:var(--dim)}
+  .segnav button.on{background:#0a0a0b;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+  html[data-theme="dark"] .segnav button.on{background:#f5f5f7;color:#0a0a0b}
+  .dock button.on{background:#0a0a0b;color:#fff}
+  html[data-theme="dark"] .dock button.on{background:#f5f5f7;color:#0a0a0b}
+  .card{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .chip{background:#f2f2f4;color:var(--ink);border:1px solid var(--line)}
+  html[data-theme="dark"] .chip{background:#242427}
+
 </style>
 </head>
 <body>
@@ -645,6 +710,7 @@ function toast(msg){
 
 /* ================= real AI (bring your own key) ================= */
 const AI_PRESETS = {
+  coarena:{label:'Coarena (free key)', url:'https://coarena.ai/api/v1/chat/completions', model:'grok-4-7'},
   xai:{label:'xAI Grok', url:'https://api.x.ai/v1/chat/completions', model:'grok-4'},
   openai:{label:'OpenAI', url:'https://api.openai.com/v1/chat/completions', model:'gpt-4o-mini'},
   anthropic:{label:'Anthropic', url:'https://api.anthropic.com/v1/messages', model:'claude-sonnet-4-5'},
@@ -652,7 +718,7 @@ const AI_PRESETS = {
   groq:{label:'Groq', url:'https://api.groq.com/openai/v1/chat/completions', model:'llama-3.3-70b-versatile'}
 };
 function aiCfg(){
-  if(!db.ai) db.ai = {provider:'xai', key:'', model:''};
+  if(!db.ai) db.ai = {provider:'coarena', key:'', model:''};
   return db.ai;
 }
 function aiReady(){
@@ -1367,14 +1433,14 @@ function aiSettingsCard(){
     '<option value="' + k + '"' + (a.provider === k ? ' selected' : '') + '>' + AI_PRESETS[k].label + '</option>').join('');
   return '<div class="card" style="padding:14px;margin-bottom:12px">' +
     '<div class="row" style="margin-bottom:10px"><div class="grow"><b style="font-size:14px">Live AI brain</b>' +
-      '<div class="mini" style="margin-top:3px">' + (on ? 'Connected · ' + (AI_PRESETS[a.provider]||AI_PRESETS.xai).label + ' · real replies' : 'Off · offline replies until you add a Grok key') + '</div></div>' +
+      '<div class="mini" style="margin-top:3px">' + (on ? 'Connected · ' + (AI_PRESETS[a.provider]||AI_PRESETS.xai).label + ' · real replies' : 'Off · add a free Coarena key for real replies') + '</div></div>' +
       '<span class="chip ' + (on ? 'mint' : '') + '">' + (on ? 'LIVE' : 'OFFLINE') + '</span></div>' +
     '<label class="mini">Provider</label>' +
     '<select id="aiProvider" class="input" style="width:100%;margin:5px 0 10px;padding:11px 13px;border-radius:13px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);font:inherit">' + opts + '</select>' +
-    '<label class="mini">API key (stored only on this device)</label>' +
-    '<input id="aiKey" class="input" type="password" placeholder="xai-… (Grok API key)" value="' + esc(a.key || '') + '" style="width:100%;margin:5px 0 10px;padding:11px 13px;border-radius:13px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);font:inherit">' +
+    '<label class="mini">API key (stored only on this device) · <a href="https://coarena.ai/account/api/keys" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;font-weight:700">get a free Coarena key</a></label>' +
+    '<input id="aiKey" class="input" type="password" placeholder="coa_… (Coarena key)" value="' + esc(a.key || '') + '" style="width:100%;margin:5px 0 10px;padding:11px 13px;border-radius:13px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);font:inherit">' +
     '<label class="mini">Model (optional)</label>' +
-    '<input id="aiModel" class="input" placeholder="' + (AI_PRESETS[a.provider]||AI_PRESETS.xai).model + '" value="' + esc(a.model || '') + '" style="width:100%;margin:5px 0 10px;padding:11px 13px;border-radius:13px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);font:inherit">' +
+    '<input id="aiModel" class="input" placeholder="grok-4-7 · gemini-3-8-flash · gpt-6-1-sol" value="' + esc(a.model || '') + '" style="width:100%;margin:5px 0 10px;padding:11px 13px;border-radius:13px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);font:inherit">' +
     '<div class="row" style="gap:8px">' +
       '<button class="btn sm" style="flex:1;justify-content:center" data-act="saveAi">Save key</button>' +
       '<button class="btn sm soft" style="flex:1;justify-content:center" data-act="clearAi">Remove</button>' +
