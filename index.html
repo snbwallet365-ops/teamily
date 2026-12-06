@@ -422,6 +422,70 @@
   .chip{background:#f2f2f4;color:var(--ink);border:1px solid var(--line)}
   html[data-theme="dark"] .chip{background:#242427}
 
+  /* ===== FreeMilk theme (light, no dark default) ===== */
+  :root{
+    --ink:#111111; --dim:#6B6560; --dimmer:#9C968F;
+    --card:#FFFFFF; --card-2:#FFFFFF;
+    --line:#EAE3D8; --line-2:#EAE3D8;
+    --shadow:0 12px 40px rgba(17,17,17,.08);
+    --shadow-lg:0 20px 60px rgba(17,17,17,.12);
+    --violet:#111111; --blue:#8ECBF5; --cyan:#8ECBF5; --pink:#FFD9B3;
+    --amber:#8A5A2B; --mint:#2FB457;
+    --grad:linear-gradient(180deg,#1c1c1c 0%,#111111 100%);
+    --grad-2:linear-gradient(180deg,#A8E6B0,#2FB457);
+    --grad-3:linear-gradient(180deg,#8ECBF5,#5FB4E8);
+    --r:24px;
+  }
+  body{background:#FFFBF2!important;color:var(--ink)}
+  .bg{display:none!important}
+  .card,.panel,.artcard,.stat{background:#FFFFFF!important;border:1px solid #EAE3D8!important;
+    border-radius:24px!important;box-shadow:0 12px 40px rgba(17,17,17,.08)!important;backdrop-filter:none!important}
+  .face{background:#F3EFE8!important;color:#111!important;border:1px solid #EAE3D8!important;box-shadow:none!important}
+
+  /* FreeMilk components */
+  .btn{background:#111!important;color:#fff!important;border-radius:999px!important;
+    box-shadow:0 8px 24px rgba(17,17,17,.16)!important;border:0!important}
+  .btn.soft,.btn.sm.soft{background:#F3EFE8!important;color:#111!important;border:1px solid #EAE3D8!important;box-shadow:none!important}
+  .btn.pink{background:#FFD9B3!important;color:#111!important;box-shadow:none!important}
+  .icon-btn,.tapicon{background:#FFFFFF!important;border:1px solid #EAE3D8!important;color:#111!important;box-shadow:none!important}
+  .segnav button{background:#FFFFFF!important;border:1px solid #EAE3D8!important;color:#6B6560!important}
+  .segnav button.on{background:#111!important;color:#fff!important;border-color:#111!important;box-shadow:0 8px 20px rgba(17,17,17,.18)!important}
+  .dock{background:rgba(255,255,255,.72)!important;border:1px solid #EAE3D8!important;
+    box-shadow:0 12px 40px rgba(17,17,17,.10)!important;backdrop-filter:blur(24px) saturate(140%)!important}
+  .dock button{color:#6B6560!important}
+  .dock button.on{background:#F3EFE8!important;color:#111!important}
+  .msg.me{background:#F3EFE8!important;color:#111!important;border:1px solid #EAE3D8!important;border-radius:22px!important}
+  .msg.them{background:transparent!important;color:#111!important;border:0!important;box-shadow:none!important}
+  .msg.me .t{color:rgba(17,17,17,.45)!important}
+  .chip{background:#F3EFE8!important;color:#111!important;border:1px solid #EAE3D8!important}
+  .chip.mint{background:#A8E6B0!important;color:#0d3d1e!important;border-color:#8FDC9B!important}
+  .sw.on{background:#2FB457!important}
+  .sheet{background:rgba(255,255,255,.86)!important;border:1px solid #EAE3D8!important;backdrop-filter:blur(30px) saturate(160%)!important}
+  .composer input{background:#FFFFFF!important;border:1px solid #EAE3D8!important;border-radius:999px!important;color:#111!important}
+  .send{background:#111!important;color:#fff!important;box-shadow:0 8px 20px rgba(17,17,17,.18)!important}
+  .search{background:#FFFFFF!important;border:1px solid #EAE3D8!important;border-radius:999px!important}
+  .modal,.modalBox{background:#FFFFFF!important;border:1px solid #EAE3D8!important;border-radius:24px!important}
+  html[data-theme="dark"] body{background:#FFFBF2!important}
+  html[data-theme="dark"] .card,html[data-theme="dark"] .face,html[data-theme="dark"] .chip{background:#FFFFFF!important;color:#111!important}
+
+  /* FreeMilk warm night variant (optional, never default) */
+  html[data-theme="dark"]{--ink:#F7F3EC;--dim:#B9B1A7;--line:#332C25;--line-2:#3D352D;--card:#1E1A16;--card-2:#1E1A16}
+  html[data-theme="dark"] body{background:#14110E!important;color:#F7F3EC!important}
+  html[data-theme="dark"] .card,html[data-theme="dark"] .face,html[data-theme="dark"] .chip,
+  html[data-theme="dark"] .icon-btn,html[data-theme="dark"] .tapicon,html[data-theme="dark"] .search,
+  html[data-theme="dark"] .segnav button,html[data-theme="dark"] .modal,html[data-theme="dark"] .modalBox,
+  html[data-theme="dark"] .sheet,html[data-theme="dark"] .composer input{
+    background:#1E1A16!important;color:#F7F3EC!important;border-color:#332C25!important}
+  html[data-theme="dark"] .msg.me{background:#2A2420!important;color:#F7F3EC!important;border-color:#3D352D!important}
+  html[data-theme="dark"] .msg.them{color:#F7F3EC!important}
+  html[data-theme="dark"] .dock{background:rgba(30,26,22,.8)!important;border-color:#332C25!important}
+  html[data-theme="dark"] .dock button{color:#B9B1A7!important}
+  html[data-theme="dark"] .dock button.on{background:#2A2420!important;color:#F7F3EC!important}
+  html[data-theme="dark"] .segnav button.on{background:#F7F3EC!important;color:#111!important}
+  html[data-theme="dark"] .send{background:#F7F3EC!important;color:#111!important}
+  html[data-theme="dark"] .btn{background:#F7F3EC!important;color:#111!important}
+  html[data-theme="dark"] .btn.soft{background:#2A2420!important;color:#F7F3EC!important}
+
 </style>
 </head>
 <body>

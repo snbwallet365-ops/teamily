@@ -68,10 +68,14 @@ struct Vault: Codable {
     var darkMode: Bool
     var apiKey: String
     var model: String
+    var ghToken: String = ""
+    var ghRepo: String = ""
+    var vercelToken: String = ""
+    var vercelProject: String = ""
 }
 
 enum AppSection: String, CaseIterable, Identifiable {
-    case chats, agents, teams, automations, discover, memory, artifacts
+    case chats, agents, teams, automations, discover, memory, artifacts, studio
 
     var id: String { rawValue }
 
@@ -84,6 +88,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .discover: return "Discover"
         case .memory: return "Memory"
         case .artifacts: return "Artifacts"
+        case .studio: return "Studio"
         }
     }
 

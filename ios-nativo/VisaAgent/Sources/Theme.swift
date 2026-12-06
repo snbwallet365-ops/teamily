@@ -1,31 +1,42 @@
 import SwiftUI
 
 enum Theme {
-    static let ink = Color(red: 0.06, green: 0.10, blue: 0.20)
-    static let dim = Color(red: 0.36, green: 0.41, blue: 0.50)
-    static let faint = Color(red: 0.55, green: 0.60, blue: 0.68)
-    static let canvas = Color(red: 0.95, green: 0.96, blue: 0.995)
-    static let card = Color.white
+    // FreeMilk palette
+    static let ink = Color(red: 0.067, green: 0.067, blue: 0.067)      // #111111
+    static let dim = Color(red: 0.420, green: 0.396, blue: 0.376)      // #6B6560
+    static let faint = Color(red: 0.612, green: 0.588, blue: 0.561)    // #9C968F
+    static let canvas = Color(red: 1.000, green: 0.984, blue: 0.949)   // #FFFBF2
+    static let surface = Color.white                                    // #FFFFFF
+    static let surface2 = Color(red: 0.953, green: 0.937, blue: 0.910)  // #F3EFE8
+    static let line = Color(red: 0.918, green: 0.890, blue: 0.847)      // #EAE3D8
 
-    static let violet = Color(red: 0.486, green: 0.361, blue: 1.00)
-    static let blue = Color(red: 0.33, green: 0.55, blue: 1.00)
-    static let cyan = Color(red: 0.13, green: 0.83, blue: 0.93)
-    static let pink = Color(red: 1.00, green: 0.48, blue: 0.72)
-    static let mint = Color(red: 0.20, green: 0.83, blue: 0.60)
-    static let amber = Color(red: 1.00, green: 0.69, blue: 0.13)
+    static let green = Color(red: 0.184, green: 0.706, blue: 0.341)     // #2FB457
+    static let sky = Color(red: 0.557, green: 0.796, blue: 0.961)       // #8ECBF5
+    static let mintSoft = Color(red: 0.659, green: 0.902, blue: 0.690)  // #A8E6B0
+    static let peach = Color(red: 1.000, green: 0.851, blue: 0.702)     // #FFD9B3
+    static let brown = Color(red: 0.541, green: 0.353, blue: 0.169)     // #8A5A2B
 
-    static let palette: [Color] = [violet, cyan, pink, mint, amber, blue]
+    static let palette: [Color] = [sky, mintSoft, peach, green, sky, peach]
+
+    // legacy accent names mapped onto the FreeMilk palette
+    static let violet = ink
+    static let blue = sky
+    static let cyan = sky
+    static let pink = peach
+    static let mint = green
+    static let amber = brown
+
 
     static func tint(_ index: Int) -> Color {
         palette[abs(index) % palette.count]
     }
 
     static var brand: LinearGradient {
-        LinearGradient(colors: [violet, blue, cyan], startPoint: .topLeading, endPoint: .bottomTrailing)
+        LinearGradient(colors: [Color(red: 0.11, green: 0.11, blue: 0.11), ink], startPoint: .top, endPoint: .bottom)
     }
 
     static func wash(_ color: Color) -> LinearGradient {
-        LinearGradient(colors: [color.opacity(0.22), color.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing)
+        LinearGradient(colors: [color.opacity(0.30), color.opacity(0.12)], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
     static var canvasGradient: LinearGradient {

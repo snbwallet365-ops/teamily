@@ -153,6 +153,7 @@ struct RootView: View {
                 case .discover: DiscoverView()
                 case .memory: MemoryView()
                 case .artifacts: ArtifactsView()
+                case .studio: StudioView()
                 }
             }
             .padding(.horizontal, 16)
